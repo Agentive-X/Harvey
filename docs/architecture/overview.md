@@ -6,7 +6,7 @@ Target architecture brief, not an implementation or compliance assertion. Keep t
 
 ## Current repository evidence
 
-The repository README claims global, any-country legal coverage. The public page describes US federal and all 50 states. The product owner has confirmed global direction, but no initial jurisdictions or practice areas are approved. The repository has no application source code.
+The public page describes US federal and all 50 states; the product owner has confirmed global direction, but neither establishes implemented coverage. The owner has selected a review-only candidate of US federal materials plus states not yet selected, focused on commercial services/SaaS contract review with synthetic cases and public primary sources. A qualified attorney reviewer is not yet arranged, and the repository has no application source code. See the [legal scope proposal](../legal-scope-proposal.md).
 
 ## Target service boundary
 
