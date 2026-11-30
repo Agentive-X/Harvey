@@ -6,11 +6,11 @@ This working product brief is based on the public product page reviewed on 2026-
 
 ## Users and outcome
 
-Public target: US-focused contract review, document drafting, compliance tracking, legal research, risk flags, and business guidance with jurisdiction-specific citations.
+Owner-confirmed product direction (2026-11-30): global legal assistance. The public page remains US-focused for contract review, document drafting, compliance tracking, legal research, risk flags, and business guidance with jurisdiction-specific citations. The global direction does not establish coverage in any jurisdiction.
 
 ## Primary workflows
 
-- Capture the matter, customer role, goals, and US jurisdiction.
+- Capture the matter, customer role, goals, and applicable jurisdiction(s).
 - Analyze authorized documents and return ranked issues, citations, and uncertainty.
 - Prepare editable drafts or an attorney-ready brief for human review.
 
@@ -30,5 +30,6 @@ Public target: US-focused contract review, document drafting, compliance trackin
 
 ## Open product decisions
 
-- Resolve US scope versus the existing global claim before publishing or implementing legal coverage.
-- Approve jurisdictions, source licensing/update cadence, attorney review, and escalation policy.
+- Select initial jurisdictions and legal practice areas for the first supported workflow.
+- Approve source corpus, licensing/update cadence, attorney review, and escalation policy before jurisdiction-specific analysis.
+- Define country-by-country validation and maintenance gates; global direction is not a coverage claim.
