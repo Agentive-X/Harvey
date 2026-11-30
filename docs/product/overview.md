@@ -30,6 +30,12 @@ Owner-confirmed product direction (2026-11-30): global legal assistance. The pub
 
 ## Open product decisions
 
-- Select initial jurisdictions and legal practice areas for the first supported workflow.
+- Select the state list, supported contract forms, party position, and legal issue categories for the first workflow.
 - Approve source corpus, licensing/update cadence, attorney review, and escalation policy before jurisdiction-specific analysis.
 - Define country-by-country validation and maintenance gates; global direction is not a coverage claim.
+
+The owner-selected, review-only candidate is U.S. federal materials plus selected
+states (state list pending), focused on commercial services/SaaS contract review,
+with synthetic tests and public primary sources only. A qualified attorney
+reviewer is not yet arranged, so legal conclusions remain blocked. See the
+[legal scope proposal](../legal-scope-proposal.md); it does not approve coverage.
