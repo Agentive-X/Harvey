@@ -10,3 +10,44 @@ Harvey is a proposed legal-assistance product with a global direction; this is n
 - [Operations readiness](docs/operations/readiness.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security reporting](SECURITY.md)
+
+## Phase 1 prototype
+
+The local prototype lets you browse fixed, fictional commercial-services
+samples by section. It displays sample headings and text only. It does not
+interpret clauses, apply law, fetch legal sources, accept uploads, use a model,
+or store data. Do not use it to review a real contract.
+
+## Run locally (PowerShell)
+
+Start the API in one terminal:
+
+```powershell
+Set-Location services/api
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8003
+```
+
+Start the web app in a second terminal:
+
+```powershell
+Set-Location apps/web
+npm ci
+npm run dev
+```
+
+Open `http://127.0.0.1:5176`. The web app proxies API requests to the local
+service on `127.0.0.1:8003`.
+
+## Verify
+
+```powershell
+Set-Location services/api
+.\.venv\Scripts\python.exe -m pytest tests
+```
+
+```powershell
+Set-Location apps/web
+npm run build
+```

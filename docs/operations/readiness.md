@@ -2,7 +2,19 @@
 
 ## Current status
 
-No application runtime, deployment, or operational controls are present in this starter repository; production readiness is not established.
+Phase 1 provides a local-only synthetic section explorer and FastAPI read API.
+There is no production deployment, authentication, user document ingestion,
+database, external model/source connection, or persistent storage. The
+prototype is not production ready and must not be exposed publicly.
+
+## Local prototype checks
+
+- API tests: `python -m pytest tests` from `services/api`
+- Web typecheck and production build: `npm ci` then `npm run build` in `apps/web`
+- Run instructions and local binding details: [repository README](../../README.md)
+
+All domain material is fixed synthetic text. No external legal source is fetched
+or verified, and no legal conclusion or attorney review is performed.
 
 ## Before any production launch
 
