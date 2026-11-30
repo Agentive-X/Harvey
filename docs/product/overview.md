@@ -14,6 +14,14 @@ Owner-confirmed product direction (2026-11-30): global legal assistance. The pub
 - Analyze authorized documents and return ranked issues, citations, and uncertainty.
 - Prepare editable drafts or an attorney-ready brief for human review.
 
+## Current Phase 1 boundary
+
+The first local prototype is only a synthetic section explorer: it displays
+fixed invented samples and their section headings/text. It does not accept
+documents, interpret clauses, apply law, provide citations, assess risk, or
+generate legal advice. This prototype is not the supported contract-review
+workflow described above.
+
 ## Guardrails and non-goals
 
 - Not a law firm and does not provide legal representation.

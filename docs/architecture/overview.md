@@ -6,7 +6,15 @@ Target architecture brief, not an implementation or compliance assertion. Keep t
 
 ## Current repository evidence
 
-The public page describes US federal and all 50 states; the product owner has confirmed global direction, but neither establishes implemented coverage. The owner has selected a review-only candidate of US federal materials plus states not yet selected, focused on commercial services/SaaS contract review with synthetic cases and public primary sources. A qualified attorney reviewer is not yet arranged, and the repository has no application source code. See the [legal scope proposal](../legal-scope-proposal.md).
+The public page describes US federal and all 50 states; the product owner has confirmed global direction, but neither establishes implemented coverage. The owner-selected review-only candidate is US federal materials plus states not yet selected, focused on commercial services/SaaS contract review with synthetic cases and public primary sources. A qualified attorney reviewer is not yet arranged, so legal conclusions remain blocked. See the [legal scope proposal](../legal-scope-proposal.md).
+
+## Phase 1 local prototype
+
+- `apps/web` is a React/Vite/TypeScript interface for selecting one of two fixed synthetic samples and browsing its section headings and exact text.
+- `services/api` serves those in-memory fixtures through `GET /api/contracts` and `GET /api/contracts/{contract_id}`. Unknown identifiers return `404`.
+- The API binds to localhost for development and the Vite server proxies `/api` locally. No document upload, user-provided text, database, model, external source request, or persistence exists.
+- The UI displays the fixtures verbatim. It does not classify legal issues, interpret clauses, verify authorities, assess risk, generate advice, or edit contracts.
+- The fixtures are invented interface data, not legal documents. Synthetic test success does not establish legal accuracy or approval.
 
 ## Target service boundary
 
