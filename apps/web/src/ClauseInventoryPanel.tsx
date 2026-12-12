@@ -1,10 +1,24 @@
 import { useState, type FormEvent } from "react";
-import { createClauseInventory, type ClauseInventory } from "./api";
+import {
+  createClauseChecklist,
+  createClauseInventory,
+  type ChecklistProfileId,
+  type ChecklistResult,
+  type ClauseInventory,
+} from "./api";
+
+const PROFILES: { id: ChecklistProfileId; label: string }[] = [
+  { id: "saas_subscription", label: "SaaS subscription agreement" },
+  { id: "professional_services", label: "Professional services agreement" },
+  { id: "dpa", label: "Data processing agreement (DPA)" },
+];
 
 export function ClauseInventoryPanel() {
   const [title, setTitle] = useState("");
   const [text, setText] = useState("");
+  const [profile, setProfile] = useState<ChecklistProfileId | "">("");
   const [inventory, setInventory] = useState<ClauseInventory | null>(null);
+  const [checklist, setChecklist] = useState<ChecklistResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -12,9 +26,17 @@ export function ClauseInventoryPanel() {
     event.preventDefault();
     setError(null);
     setInventory(null);
+    setChecklist(null);
     setLoading(true);
+    const name = title.trim() || "Pasted contract";
     try {
-      setInventory(await createClauseInventory(title.trim() || "Pasted contract", text));
+      if (profile) {
+        const result = await createClauseChecklist(name, text, profile);
+        setInventory(result.inventory);
+        setChecklist(result.checklist);
+      } else {
+        setInventory(await createClauseInventory(name, text));
+      }
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "The clause inventory request failed.");
     } finally {
@@ -34,6 +56,16 @@ export function ClauseInventoryPanel() {
       <form onSubmit={submit}>
         <label className="field-label" htmlFor="inventory-name">Document name (optional)</label>
         <input id="inventory-name" value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} disabled={loading} />
+        <label className="field-label" htmlFor="inventory-profile">Contract type checklist (optional)</label>
+        <select
+          id="inventory-profile"
+          value={profile}
+          onChange={(e) => setProfile(e.target.value as ChecklistProfileId | "")}
+          disabled={loading}
+        >
+          <option value="">No checklist</option>
+          {PROFILES.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+        </select>
         <label className="field-label" htmlFor="inventory-text">Contract text</label>
         <textarea
           id="inventory-text"
@@ -48,6 +80,26 @@ export function ClauseInventoryPanel() {
           {loading ? "Locating clauses…" : "Build clause inventory"}
         </button>
       </form>
+
+      {checklist && (
+        <div aria-live="polite">
+          <p className="eyebrow">{checklist.label.toUpperCase()} CHECKLIST · DRAFT</p>
+          <p className="document-note">
+            {checklist.expected_but_missing.length === 0
+              ? "Every expected clause type was located."
+              : `Expected but not located: ${checklist.expected_but_missing.join(", ")}.`}
+          </p>
+          <ul className="inventory-list">
+            {checklist.items.map((item) => (
+              <li key={item.category_id}>
+                {item.label} <span className="help-text">({item.importance})</span>{" "}
+                <span className={item.located ? "verbatim-tag" : "sample-badge"}>{item.located ? "LOCATED" : "NOT LOCATED"}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="help-text">{checklist.note}</p>
+        </div>
+      )}
 
       {inventory && (
         <div aria-live="polite">

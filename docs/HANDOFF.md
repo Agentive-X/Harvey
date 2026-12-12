@@ -13,14 +13,14 @@ Last updated: 2026-12-12
 |---|---|---|
 | 1 | Synthetic contract section explorer. | Done (earlier PR) |
 | 2 | Jurisdiction-neutral **clause inventory**: paste contract text, split into sections, locate 14 common SaaS/services clause types with exact quoted excerpts, list types not located. No interpretation or advice. | Done (PR feat/harvey-clause-inventory) |
-| 3 | Clause checklist profiles per contract type (SaaS subscription, professional services, DPA) with "expected but missing" flags reviewed by a lawyer. | Next |
+| 3 | Clause checklist profiles per contract type (SaaS subscription, professional services, DPA) with "expected but missing" flags reviewed by a lawyer. | Built, awaiting lawyer review: `GET /api/checklist-profiles`, `POST /api/clause-checklist`; 9 new clause categories (deliverables/acceptance, contractor status, non-solicitation, and six DPA categories). Profiles live in `services/api/app/checklists.py` with `reviewed_by=None`, so every result says it is an unreviewed draft. A lawyer needs to confirm or change the expected/common lists, then set `reviewed_by`. UI: contract type picker in the clause panel. |
 | 4 | Upload `.docx`/`.pdf` text extraction (local, no storage). | Next |
 | 5 | Jurisdiction-specific review notes with citations, starting with the approved state list and a licensed source corpus. | Blocked on PD-002 (states, corpus licensing, attorney reviewer) |
 | 6 | Drafting from approved templates; redline comparison. | After step 5 |
 
 ## Verification (2026-12-12)
 
-- `python -m pytest tests` in `services/api`: 10 passed (4 existing + 6 new).
+- `python -m pytest tests` in `services/api`: 14 passed (adds 4 checklist tests).
 - `npm run build` in `apps/web` (includes typecheck): passed.
 - Not verified: UI in a browser; pattern accuracy on real contracts (no evaluation set yet).
 
