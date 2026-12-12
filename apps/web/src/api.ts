@@ -112,3 +112,21 @@ async function postClauseRequest<T>(path: string, body: Record<string, string>):
   }
   return payload as T;
 }
+
+export type ExtractedText = {
+  title: string;
+  file_type: "docx" | "pdf";
+  text: string;
+  characters: number;
+  truncated: boolean;
+  warnings: string[];
+};
+
+export async function extractDocumentText(file: File): Promise<ExtractedText> {
+  const form = new FormData();
+  form.append("file", file);
+  const response = await fetch("/api/extract-text", { method: "POST", body: form });
+  const payload: unknown = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(getErrorMessage(payload, response.status));
+  return payload as ExtractedText;
+}

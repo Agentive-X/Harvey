@@ -1,7 +1,8 @@
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import {
   createClauseChecklist,
   createClauseInventory,
+  extractDocumentText,
   type ChecklistProfileId,
   type ChecklistResult,
   type ClauseInventory,
@@ -21,6 +22,26 @@ export function ClauseInventoryPanel() {
   const [checklist, setChecklist] = useState<ChecklistResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [uploadNotes, setUploadNotes] = useState<string[]>([]);
+
+  const loadDocument = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    setError(null);
+    setUploadNotes([]);
+    setLoading(true);
+    try {
+      const extracted = await extractDocumentText(file);
+      setTitle(extracted.title);
+      setText(extracted.text);
+      setUploadNotes([`Extracted ${extracted.characters.toLocaleString()} characters from the ${extracted.file_type.toUpperCase()}.`, ...extracted.warnings]);
+    } catch (uploadError) {
+      setError(uploadError instanceof Error ? uploadError.message : "The file could not be read.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -54,6 +75,15 @@ export function ClauseInventoryPanel() {
         interpret clauses, apply any law, or give legal advice. Use synthetic or non-confidential text.
       </p>
       <form onSubmit={submit}>
+        <label className="field-label" htmlFor="inventory-file">Upload .docx or .pdf (read locally, not stored)</label>
+        <input
+          id="inventory-file"
+          type="file"
+          accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          onChange={(e) => void loadDocument(e)}
+          disabled={loading}
+        />
+        {uploadNotes.length > 0 && <ul className="help-text">{uploadNotes.map((n) => <li key={n}>{n}</li>)}</ul>}
         <label className="field-label" htmlFor="inventory-name">Document name (optional)</label>
         <input id="inventory-name" value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} disabled={loading} />
         <label className="field-label" htmlFor="inventory-profile">Contract type checklist (optional)</label>

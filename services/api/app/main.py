@@ -1,6 +1,8 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 
 from pydantic import BaseModel
+
+from .extraction import MAX_UPLOAD_BYTES, ExtractedText, ExtractionRejected, extract_text
 
 from .checklists import PROFILES, ChecklistResult, ProfileId, apply_checklist
 from .clauses import ClauseInventory, ClauseInventoryRequest, build_inventory
@@ -71,3 +73,12 @@ def list_checklist_profiles() -> list[ChecklistProfileSummary]:
 def create_clause_checklist(request: ClauseChecklistRequest) -> ClauseChecklistResponse:
     inventory = build_inventory(request.title, request.text)
     return ClauseChecklistResponse(inventory=inventory, checklist=apply_checklist(inventory, request.profile))
+
+
+@app.post("/api/extract-text", response_model=ExtractedText)
+async def extract_uploaded_text(file: UploadFile = File(...)) -> ExtractedText:
+    data = await file.read(MAX_UPLOAD_BYTES + 1)
+    try:
+        return extract_text(file.filename or "Uploaded contract", data)
+    except ExtractionRejected as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
