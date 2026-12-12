@@ -1,6 +1,8 @@
 # Harvey
 Harvey is a proposed legal-assistance product with a global direction; this is not a claim of supported jurisdiction or legal coverage. The current review-only candidate is commercial services/SaaS contract review using synthetic cases and public primary sources. The state list and attorney-review path remain open. See the [legal scope proposal](docs/legal-scope-proposal.md).
 
+See [docs/HANDOFF.md](docs/HANDOFF.md) for the current plan and status, including the pattern-based clause inventory (`POST /api/clause-inventory`).
+
 ## Engineering documentation
 
 - [Product overview](docs/product/overview.md)

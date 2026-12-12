@@ -70,3 +70,6 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding: 27px
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+.inventory-list { list-style: none; padding: 0; display: grid; gap: 14px; }
+.inventory-list blockquote { margin: 8px 0 0; padding-left: 12px; border-left: 3px solid currentColor; opacity: 0.85; }
+.inventory-list cite { font-style: normal; font-weight: 600; font-size: 0.85em; }
