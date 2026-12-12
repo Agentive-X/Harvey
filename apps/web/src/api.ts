@@ -73,11 +73,34 @@ export type ClauseInventory = {
   limitations: string[];
 };
 
+export type ChecklistProfileId = "saas_subscription" | "professional_services" | "dpa";
+
+export type ChecklistResult = {
+  profile_id: ChecklistProfileId;
+  label: string;
+  items: { category_id: string; label: string; importance: "expected" | "common"; located: boolean }[];
+  expected_but_missing: string[];
+  reviewed_by: string | null;
+  note: string;
+};
+
 export async function createClauseInventory(title: string, text: string): Promise<ClauseInventory> {
-  const response = await fetch("/api/clause-inventory", {
+  return postClauseRequest<ClauseInventory>("/api/clause-inventory", { title, text });
+}
+
+export async function createClauseChecklist(
+  title: string,
+  text: string,
+  profile: ChecklistProfileId,
+): Promise<{ inventory: ClauseInventory; checklist: ChecklistResult }> {
+  return postClauseRequest("/api/clause-checklist", { title, text, profile });
+}
+
+async function postClauseRequest<T>(path: string, body: Record<string, string>): Promise<T> {
+  const response = await fetch(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title, text }),
+    body: JSON.stringify(body),
   });
   const payload: unknown = await response.json().catch(() => null);
   if (!response.ok) {
@@ -87,5 +110,5 @@ export async function createClauseInventory(title: string, text: string): Promis
       : getErrorMessage(payload, response.status);
     throw new Error(message);
   }
-  return payload as ClauseInventory;
+  return payload as T;
 }

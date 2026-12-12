@@ -43,6 +43,15 @@ CATEGORIES: tuple[ClauseCategory, ...] = (
     ClauseCategory("disputes", "Dispute resolution", (r"\barbitrat", r"\bjurisdiction of the courts\b", r"\bexclusive jurisdiction\b", r"\bdispute resolution\b", r"\bvenue\b")),
     ClauseCategory("assignment", "Assignment", (r"\bassign(?:ment)?\b",)),
     ClauseCategory("insurance", "Insurance", (r"\binsurance\b",)),
+    ClauseCategory("deliverables-acceptance", "Deliverables and acceptance", (r"\bacceptance (?:criteria|testing|period)\b", r"\bdeliverables?\b", r"\bstatement of work\b")),
+    ClauseCategory("independent-contractor", "Independent contractor status", (r"\bindependent contractor\b", r"\bno (?:employment|agency|partnership) relationship\b")),
+    ClauseCategory("non-solicitation", "Non-solicitation", (r"\bnon-?solicit", r"\bsolicit (?:or hire|for employment)\b")),
+    ClauseCategory("processing-instructions", "Processing on instructions", (r"\bdocumented instructions\b", r"\bonly on (?:the )?(?:documented )?instructions\b", r"\bsubject matter and duration of the processing\b")),
+    ClauseCategory("subprocessors", "Sub-processors", (r"\bsub-?processors?\b",)),
+    ClauseCategory("data-transfers", "International data transfers", (r"\binternational transfers?\b", r"\btransfers? of personal data\b", r"\bstandard contractual clauses\b", r"\boutside the (?:eea|european economic area|united kingdom|uk)\b")),
+    ClauseCategory("breach-notification", "Breach notification", (r"\b(?:personal data|security) breach\b", r"\bwithout undue delay\b")),
+    ClauseCategory("audit-rights", "Audit rights", (r"\baudits?\b", r"\binspections?\b")),
+    ClauseCategory("data-return-deletion", "Return or deletion of data", (r"\breturn or delet", r"\bdelet(?:e|ion) (?:of )?(?:all )?(?:the )?(?:customer |personal )?data\b")),
 )
 
 HEADING_PATTERN = re.compile(
