@@ -51,3 +51,41 @@ export function getContracts(): Promise<ContractSummary[]> {
 export function getContract(contractId: string): Promise<ContractDetail> {
   return requestJson<ContractDetail>(`/api/contracts/${encodeURIComponent(contractId)}`);
 }
+
+export type ClauseMatch = {
+  section_heading: string;
+  excerpt: string;
+  matched_terms: string[];
+};
+
+export type ClauseCategoryResult = {
+  category_id: string;
+  label: string;
+  located: boolean;
+  matches: ClauseMatch[];
+};
+
+export type ClauseInventory = {
+  title: string;
+  section_count: number;
+  located_count: number;
+  categories: ClauseCategoryResult[];
+  limitations: string[];
+};
+
+export async function createClauseInventory(title: string, text: string): Promise<ClauseInventory> {
+  const response = await fetch("/api/clause-inventory", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title, text }),
+  });
+  const payload: unknown = await response.json().catch(() => null);
+  if (!response.ok) {
+    const detail = isRecord(payload) ? payload.detail : null;
+    const message = Array.isArray(detail)
+      ? detail.map((item) => (isRecord(item) && typeof item.msg === "string" ? item.msg : "Invalid input.")).join(" ")
+      : getErrorMessage(payload, response.status);
+    throw new Error(message);
+  }
+  return payload as ClauseInventory;
+}

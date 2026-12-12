@@ -16,25 +16,12 @@ Owner-confirmed product direction (2026-11-30): global legal assistance. The pub
 
 ## Current Phase 1 boundary
 
-The first local prototype is only a synthetic section explorer: it displays
-fixed invented samples and their section headings/text. It does not accept
-documents, interpret clauses, apply law, provide citations, assess risk, or
-generate legal advice. This prototype is not the supported contract-review
-workflow described above.
+The local prototype has two parts, both jurisdiction-neutral and review-only:
 
-## Guardrails and non-goals
+- A synthetic section explorer for fixed invented samples.
+- A clause inventory: pasted contract text is split into sections and 14 common SaaS/services clause types are located by heading/keyword patterns, quoting the matched text and listing types not located.
 
-- Not a law firm and does not provide legal representation.
-- Never sign, send, file, or represent a user; escalate litigation, criminal, and high-stakes matters.
-- State jurisdiction and cite the source for every legal conclusion.
-
-## Acceptance conditions
-
-- The user can review inputs, evidence, output, and uncertainty before relying on consequential results.
-- Every action is authorized for the current workspace and actor; cross-tenant access is denied and tested.
-- External effects are disabled by default until the product owner approves a scoped policy and human-review path.
-- Failures, incomplete data, and escalation are visible; retries do not duplicate irreversible work.
-- Domain evaluation uses reviewed synthetic cases and named acceptance thresholds.
+It does not interpret clauses, apply law, provide citations, assess risk, or generate legal advice. See [HANDOFF](../HANDOFF.md).
 
 ## Open product decisions
 

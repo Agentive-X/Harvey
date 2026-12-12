@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ClauseInventoryPanel } from "./ClauseInventoryPanel";
 import {
   getContract,
   getContracts,
@@ -210,6 +211,7 @@ export function App() {
         <span>Harvey Phase 1 · Local synthetic section inventory</span>
         <span>Do not use this prototype to review a real contract.</span>
       </footer>
+      <ClauseInventoryPanel />
     </main>
   );
 }
